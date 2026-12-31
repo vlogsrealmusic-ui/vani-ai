@@ -1,0 +1,12 @@
+{
+  "app_name": "Vani AI",
+  "pricing": "FREE_UNIFIED",
+  "passcode_required": false,
+  "voice_gender_text_in_ui": false,
+  "rgb_overlay": {
+    "enabled_by_voice": true,
+    "fan_control": false,
+    "colors": ["#6EC6FF", "#FF9EC7"]
+  },
+  "voice_lock_hindi_seconds": 10
+}
