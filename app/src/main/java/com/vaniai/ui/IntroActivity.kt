@@ -1,39 +1,28 @@
 package com.vaniai.ui
 
-import android.app.Activity
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.VideoView
-import com.vaniai.core.EntryVideoManager
+import androidx.appcompat.app.AppCompatActivity
 
-class IntroActivity : Activity() {
+class IntroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val status = EntryVideoManager.canPlayEntryVideo(
-            hasMediaPermission = true,
-            voiceLockVerified = true
-        )
-
-        if (status != "READY: PLAY_ENTRY_VIDEO") {
-            finish()
-            return
-        }
-
-        val videoView = VideoView(this)
-        setContentView(videoView)
-
         val resId = resources.getIdentifier("entry_video", "raw", packageName)
         if (resId != 0) {
-            val uri = Uri.parse("android.resource://$packageName/$resId")
-            videoView.setVideoURI(uri)
-            videoView.setOnCompletionListener {
-                EntryVideoManager.markCompleted()
-                finish()
-            }
+            val videoView = VideoView(this)
+            setContentView(videoView)
+            videoView.setVideoURI(Uri.parse("android.resource://$packageName/$resId"))
+            videoView.setOnCompletionListener { openMain() }
+            videoView.setOnErrorListener { _, _, _ -> openMain(); true }
             videoView.start()
         } else {
-            finish()
+            openMain()
         }
+    }
+    private fun openMain() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 }
